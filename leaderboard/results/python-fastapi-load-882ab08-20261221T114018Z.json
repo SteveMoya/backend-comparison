@@ -1,0 +1,65 @@
+{
+  "schema": "runtime-bench.result.v1",
+  "methodologyVersion": "v0.1",
+  "adapter": "python-fastapi",
+  "adapterName": "Python + FastAPI",
+  "runtime": "Python",
+  "framework": "FastAPI",
+  "language": "Python",
+  "runtimeVersion": "3.11",
+  "scenario": "load",
+  "commit": "882ab08a07a5267495e094f406dc546f4ea14056",
+  "startedAt": "2026-12-21T11:40:18.453Z",
+  "durationSeconds": 60,
+  "environment": {
+    "os": "Linux 7.0.0-1024-azure",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cpuCores": 4,
+    "totalMemoryBytes": 16758362112,
+    "node": "v24.24.0",
+    "runner": "github-actions"
+  },
+  "workload": {
+    "durationSeconds": 60,
+    "connections": 50,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/health"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users?page=1&limit=10"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/1"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/1/orders"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/1/stats"
+      }
+    ]
+  },
+  "metrics": {
+    "requestsPerSecond": 678,
+    "requestsTotal": 40671,
+    "latencyMs": {
+      "average": 73.21,
+      "p50": 78,
+      "p90": 118,
+      "p99": 166,
+      "max": 288
+    },
+    "throughputBytesPerSecond": 346266,
+    "non2xx": 0,
+    "errors": 0,
+    "timeouts": 0
+  }
+}

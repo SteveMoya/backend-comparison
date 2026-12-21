@@ -1,0 +1,65 @@
+{
+  "schema": "runtime-bench.result.v1",
+  "methodologyVersion": "v0.1",
+  "adapter": "go-gin",
+  "adapterName": "Go + Gin",
+  "runtime": "Go",
+  "framework": "Gin",
+  "language": "Go",
+  "runtimeVersion": "1.21",
+  "scenario": "load",
+  "commit": "882ab08a07a5267495e094f406dc546f4ea14056",
+  "startedAt": "2026-12-21T11:40:11.570Z",
+  "durationSeconds": 60,
+  "environment": {
+    "os": "Linux 7.0.0-1024-azure",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "cpuCores": 4,
+    "totalMemoryBytes": 16759394304,
+    "node": "v24.24.0",
+    "runner": "github-actions"
+  },
+  "workload": {
+    "durationSeconds": 60,
+    "connections": 50,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/health"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users?page=1&limit=10"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/1"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/1/orders"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/1/stats"
+      }
+    ]
+  },
+  "metrics": {
+    "requestsPerSecond": 4963,
+    "requestsTotal": 297758,
+    "latencyMs": {
+      "average": 9.58,
+      "p50": 9,
+      "p90": 18,
+      "p99": 35,
+      "max": 191
+    },
+    "throughputBytesPerSecond": 2821743,
+    "non2xx": 0,
+    "errors": 0,
+    "timeouts": 0
+  }
+}
