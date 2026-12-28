@@ -1,0 +1,65 @@
+{
+  "schema": "runtime-bench.result.v1",
+  "methodologyVersion": "v0.1",
+  "adapter": "bun",
+  "adapterName": "Bun + Elysia",
+  "runtime": "Bun",
+  "framework": "Elysia",
+  "language": "TypeScript",
+  "runtimeVersion": "1.x",
+  "scenario": "load",
+  "commit": "f99be661d16ba5b863b3c91f9c17f3c8b8ba9c3c",
+  "startedAt": "2026-12-28T12:55:18.779Z",
+  "durationSeconds": 60,
+  "environment": {
+    "os": "Linux 7.0.0-1021-aws",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+    "cpuCores": 4,
+    "totalMemoryBytes": 16463364096,
+    "node": "v24.24.0",
+    "runner": "github-actions"
+  },
+  "workload": {
+    "durationSeconds": 60,
+    "connections": 50,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/health"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users?page=1&limit=10"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/1"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/1/orders"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/1/stats"
+      }
+    ]
+  },
+  "metrics": {
+    "requestsPerSecond": 14671,
+    "requestsTotal": 880220,
+    "latencyMs": {
+      "average": 2.93,
+      "p50": 3,
+      "p90": 5,
+      "p99": 7,
+      "max": 62
+    },
+    "throughputBytesPerSecond": 9928909,
+    "non2xx": 0,
+    "errors": 0,
+    "timeouts": 0
+  }
+}
